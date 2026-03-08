@@ -4,7 +4,9 @@
 # Prerequisites:
 # 1. Run: docker compose up -d (or npm run start in copilot-openai-bridge)
 # 2. Set GH_TOKEN in .env (GitHub token with copilot scope)
-# 3. Enable Custom Providers in Raycast: Settings → AI → Experiments → Custom Providers
+# 3. Set CEREBRAS_API_KEY in .env (optional, enables Cerebras models)
+# 4. Set GROQ_API_KEY in .env (optional, enables Groq models)
+# 5. Enable Custom Providers in Raycast: Settings → AI → Experiments → Custom Providers
 #
 # Fastest models (best for low-latency): gpt-5-nano, grok-code-fast-1, claude-haiku-4.5, raptor-mini
 # Verify available models: curl http://localhost:4141/models
@@ -111,6 +113,92 @@ providers:
             supported: true
           vision:
             supported: true
+          system_message:
+            supported: true
+          tools:
+            supported: true
+  - id: cerebras
+    name: Cerebras
+    base_url: http://localhost:4141/
+    # Bridge reads CEREBRAS_API_KEY from environment
+    api_keys:
+      cerebras: CEREBRAS_API_KEY
+    models:
+      - id: gpt-oss-120b
+        name: "GPT-OSS 120B"
+        context: 131072
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: false
+          system_message:
+            supported: true
+          tools:
+            supported: true
+      - id: llama3.1-8b
+        name: "Llama 3.1 8B"
+        context: 131072
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: false
+          system_message:
+            supported: true
+          tools:
+            supported: true
+  - id: groq
+    name: Groq
+    base_url: http://localhost:4141/
+    # Bridge reads GROQ_API_KEY from environment
+    api_keys:
+      groq: GROQ_API_KEY
+    models:
+      - id: openai/gpt-oss-20b
+        name: "GPT-OSS 20B"
+        context: 131072
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: false
+          system_message:
+            supported: true
+          tools:
+            supported: true
+      - id: openai/gpt-oss-120b
+        name: "GPT-OSS 120B"
+        context: 131072
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: false
+          system_message:
+            supported: true
+          tools:
+            supported: true
+      - id: llama-3.1-8b-instant
+        name: "Llama 3.1 8B Instant"
+        context: 131072
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: false
+          system_message:
+            supported: true
+          tools:
+            supported: true
+      - id: llama-3.3-70b-versatile
+        name: "Llama 3.3 70B Versatile"
+        context: 131072
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: false
           system_message:
             supported: true
           tools:

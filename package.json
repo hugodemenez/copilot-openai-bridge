@@ -7,9 +7,11 @@
     "dev": "node --import tsx --watch src/index.ts"
   },
   "dependencies": {
+    "@cerebras/cerebras_cloud_sdk": "^1.64.1",
     "@github/copilot-sdk": "^0.1.32",
     "@hono/node-server": "^1.13.0",
-    "hono": "^4.6.0"
+    "hono": "^4.6.0",
+    "openai": "^6.27.0"
   },
   "devDependencies": {
     "@types/node": "^25.3.5",

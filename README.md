@@ -59,6 +59,8 @@ npm run start
 | `COPILOT_CLI_PATH` | No | Path to Copilot CLI (default: `copilot`) |
 | `COPILOT_CLI_URL` | No | Connect to existing CLI server |
 | `PROVIDERS_OUTPUT_PATH` | No | Path to write providers.yaml at startup (e.g. `../ai/providers.yaml`) |
+| `CEREBRAS_API_KEY` | No | Enables Cerebras models (`gpt-oss-120b`, `llama3.1-8b`) via the same bridge |
+| `GROQ_API_KEY` | No | Enables Groq models (`openai/gpt-oss-20b`, `llama-3.1-8b-instant`, etc.) via the same bridge |
 
 *Not required if using Copilot config from mounted volume (see docker-compose)
 
@@ -72,3 +74,15 @@ Models match GitHub Copilot's catalog. See [supported models](https://docs.githu
 - `grok-code-fast-1`
 - `claude-haiku-4.5`, `claude-sonnet-4`
 - `raptor-mini`
+
+Cerebras models are also available through the same bridge when `CEREBRAS_API_KEY` is set:
+
+- `gpt-oss-120b`
+- `llama3.1-8b`
+
+Groq models are also available through the same bridge when `GROQ_API_KEY` is set:
+
+- `openai/gpt-oss-20b`
+- `openai/gpt-oss-120b`
+- `llama-3.1-8b-instant`
+- `llama-3.3-70b-versatile`
