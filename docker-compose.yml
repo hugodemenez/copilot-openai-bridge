@@ -1,0 +1,28 @@
+services:
+  copilot-bridge:
+    build: .
+    ports:
+      - "4141:4141"
+    volumes:
+      # Mount ai/ so PROVIDERS_OUTPUT_PATH can write providers.yaml
+      - ../ai:/app/ai
+    env_file:
+      - .env
+    environment:
+      # Required: GitHub token with Copilot access
+      # Create at: https://github.com/settings/tokens
+      # Scopes: copilot, read:user
+      - GH_TOKEN=${GH_TOKEN:-}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-${GH_TOKEN:-}}
+      # Auto-write providers.yaml at startup (requires ../ai volume above)
+      - PROVIDERS_OUTPUT_PATH=/app/ai/providers.yaml
+      # Optional: Use host's Copilot CLI instead of container's
+      # - COPILOT_CLI_PATH=/host/path/to/copilot
+      # Optional: Connect to external CLI server
+      # - COPILOT_CLI_URL=localhost:8080
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4141/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

@@ -1,0 +1,117 @@
+# Raycast AI Custom Providers
+# GitHub Copilot via copilot-openai-bridge (Node + Hono + official @github/copilot-sdk)
+#
+# Prerequisites:
+# 1. Run: docker compose up -d (or npm run start in copilot-openai-bridge)
+# 2. Set GH_TOKEN in .env (GitHub token with copilot scope)
+# 3. Enable Custom Providers in Raycast: Settings → AI → Experiments → Custom Providers
+#
+# Fastest models (best for low-latency): gpt-5-nano, grok-code-fast-1, claude-haiku-4.5, raptor-mini
+# Verify available models: curl http://localhost:4141/models
+#
+providers:
+  - id: copilot
+    name: Copilot
+    base_url: http://localhost:4141/
+    # No api_keys - bridge uses GH_TOKEN from .env
+    models:
+      # Fastest: 3x faster than flagship, sub-150ms, optimized for speed
+      - id: gpt-5-nano
+        name: "GPT-5 Nano"
+        context: 128000
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: true
+          system_message:
+            supported: true
+          tools:
+            supported: true
+      # Fast coding model, specialized for code gen & debugging
+      - id: grok-code-fast-1
+        name: "Grok Code Fast 1"
+        context: 256000
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: false
+          system_message:
+            supported: true
+          tools:
+            supported: true
+      # Fast, lightweight - simple tasks, quick edits, syntax help
+      - id: claude-haiku-4.5
+        name: "Claude Haiku 4.5"
+        context: 200000
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: true
+          system_message:
+            supported: true
+          tools:
+            supported: true
+      # Fast inline suggestions and explanations
+      - id: raptor-mini
+        name: "Raptor mini"
+        context: 200000
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: true
+          system_message:
+            supported: true
+          tools:
+            supported: true
+      - id: gpt-4.1
+        name: "GPT-4.1"
+        context: 200000
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: true
+          system_message:
+            supported: true
+          tools:
+            supported: true
+      - id: gpt-5-mini
+        name: "GPT-5 mini"
+        context: 200000
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: true
+          system_message:
+            supported: true
+          tools:
+            supported: true
+      - id: gpt-5
+        name: "GPT-5"
+        context: 200000
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: true
+          system_message:
+            supported: true
+          tools:
+            supported: true
+      - id: claude-sonnet-4
+        name: "Claude Sonnet 4"
+        context: 200000
+        abilities:
+          temperature:
+            supported: true
+          vision:
+            supported: true
+          system_message:
+            supported: true
+          tools:
+            supported: true
